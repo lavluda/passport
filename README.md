@@ -7,13 +7,23 @@
 [![License](https://img.shields.io/github/license/lavluda/passport)](https://github.com/lavluda/passport/blob/main/LICENSE)
 [![Open issues](https://img.shields.io/github/issues/lavluda/passport)](https://github.com/lavluda/passport/issues)
 
+**Laravel Passport compatible access tokens for go.laravel.com.**
+
+[Install](#install) · [Quick start](#quick-start) · [What is checked](#what-is-checked) · [Compatibility](#compatibility) · [License](#license)
+
 Shares the access tokens of [Laravel Passport](https://github.com/laravel/passport)
 between a PHP application and a [go.laravel.com](https://go.laravel.com) application:
 each one accepts the bearer tokens that the other issued.
 
+## Install
+
 ```sh
 go get github.com/lavluda/passport
 ```
+
+Requires Go 1.27 or later.
+
+## Quick start
 
 ```go
 tokens := passport.New(passport.Options{
@@ -75,4 +85,11 @@ each other, name the autoload file of a PHP project with Passport:
 PASSPORT_AUTOLOAD=/path/to/vendor/autoload.php go test ./...
 ```
 
-Requires Go 1.27 or later. MIT license.
+## Contributing
+
+Bug reports and pull requests are welcome. For a large change, please
+[open an issue](https://github.com/lavluda/passport/issues) first. Run `go test ./...` before you send a pull request.
+
+## License
+
+[MIT](https://github.com/lavluda/passport/blob/main/LICENSE)

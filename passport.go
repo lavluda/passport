@@ -182,6 +182,8 @@ func (p *Passport) Verify(ctx context.Context, token string) (*AccessToken, erro
 //
 // The subject of a client credentials token is the client. UserID is empty then,
 // so that the id of a client is never taken for the id of a user.
+//
+// Authenticate does not check the scopes, or that the user still exists.
 func (p *Passport) Authenticate(ctx context.Context, token, provider string) (*AccessToken, error) {
 	access, err := p.Verify(ctx, token)
 	if err != nil {

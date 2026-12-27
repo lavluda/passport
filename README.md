@@ -57,13 +57,19 @@ grants. Build one `Passport` when the application starts.
 - The subject of a client credentials token is the client. Its `UserID` is empty, so that
   the id of a client is never taken for the id of a user.
 
+Your handler must check the rest:
+
+- The scopes. A valid token without the scope of a route is let through.
+- The user. Passport for PHP refuses the token of a user that is no longer in the database.
+  This package does not read the users, so look up `UserID` and refuse a missing user.
+
 A missing or invalid key gives `ErrKey` when it is used, not when the application starts.
 
 ## Compatibility
 
 It follows Laravel Passport 13 (`laravel/passport`, MIT license) with
 `league/oauth2-server` 9 (MIT license), and works with integer and UUID ids. The
-`oauth_clients` table needs the column `grant_types`.
+`oauth_clients` table needs the column `grant_types`, with a value in each row.
 
 Not supported:
 

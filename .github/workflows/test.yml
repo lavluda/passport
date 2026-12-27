@@ -21,4 +21,8 @@ jobs:
           go-version: ${{ matrix.go }}
       - run: test -z "$(gofmt -l .)"
       - run: go vet ./...
+      # Without PASSPORT_AUTOLOAD, the test against Laravel Passport is skipped.
+      - run: mkdir "$RUNNER_TEMP/php" && composer require --no-interaction --no-scripts --no-plugins --working-dir="$RUNNER_TEMP/php" "laravel/passport:^13" nyholm/psr7
       - run: go test -race ./...
+        env:
+          PASSPORT_AUTOLOAD: ${{ runner.temp }}/php/vendor/autoload.php
